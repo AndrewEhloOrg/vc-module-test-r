@@ -1,0 +1,24 @@
+{
+  "TestR": {
+    "blades": {
+      "hello-world": {
+        "title": "Hello world blade"
+      }
+    }
+  },
+  "permissions": {
+    "test-r:access": "Open TestR menu",
+    "test-r:create": "Create TestR related data",
+    "test-r:read": "View TestR related data",
+    "test-r:update": "Update TestR related data",
+    "test-r:delete": "Delete TestR related data"
+  },
+  "settings": {
+    "TestR": {
+      "Enabled": {
+        "title": "TestR Enabled",
+        "description": "TestR Enabled setting"
+      }
+    }
+  }
+}

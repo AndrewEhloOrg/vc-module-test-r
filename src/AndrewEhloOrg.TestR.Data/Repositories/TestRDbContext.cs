@@ -1,0 +1,39 @@
+using System.Reflection;
+using Microsoft.EntityFrameworkCore;
+//using VirtoCommerce.Platform.Data.Extensions;
+using VirtoCommerce.Platform.Data.Infrastructure;
+
+namespace AndrewEhloOrg.TestR.Data.Repositories;
+
+public class TestRDbContext : DbContextBase
+{
+    public TestRDbContext(DbContextOptions<TestRDbContext> options)
+        : base(options)
+    {
+    }
+
+    protected TestRDbContext(DbContextOptions options)
+        : base(options)
+    {
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        //modelBuilder.Entity<TestREntity>().ToAuditableEntityTable("TestR");
+
+        switch (Database.ProviderName)
+        {
+            case "Pomelo.EntityFrameworkCore.MySql":
+                modelBuilder.ApplyConfigurationsFromAssembly(Assembly.Load("AndrewEhloOrg.TestR.Data.MySql"));
+                break;
+            case "Npgsql.EntityFrameworkCore.PostgreSQL":
+                modelBuilder.ApplyConfigurationsFromAssembly(Assembly.Load("AndrewEhloOrg.TestR.Data.PostgreSql"));
+                break;
+            case "Microsoft.EntityFrameworkCore.SqlServer":
+                modelBuilder.ApplyConfigurationsFromAssembly(Assembly.Load("AndrewEhloOrg.TestR.Data.SqlServer"));
+                break;
+        }
+    }
+}
